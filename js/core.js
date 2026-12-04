@@ -10,6 +10,7 @@ const ctx = canvas.getContext("2d", { alpha: false });
 const viewer = document.getElementById("viewer");
 const fileInput = document.getElementById("fileInput");
 const selectImageButton = document.getElementById("selectImageButton");
+const defaultImageButton = document.getElementById("defaultImageButton");
 const calcModeSelect = document.getElementById("calcMode");
 const measurementButton = document.getElementById("measurementButton");
 const measurementSizeInput = document.getElementById("measurementSize");

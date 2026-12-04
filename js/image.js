@@ -9,14 +9,10 @@
 // ---------------------------------------------------------------------------
 selectImageButton.addEventListener("click", () => fileInput.click());
 
-fileInput.addEventListener("change", () => {
-    const file = fileInput.files && fileInput.files[0];
-    fileInput.value = "";
-    if (!file) return;
-    const url = URL.createObjectURL(file);
+function loadImage(src, revokeUrl = false) {
     const img = new Image();
     img.onload = () => {
-        URL.revokeObjectURL(url);
+        if (revokeUrl) URL.revokeObjectURL(src);
         const w = img.naturalWidth || img.width;
         const h = img.naturalHeight || img.height;
         state.image = img;
@@ -54,8 +50,20 @@ fileInput.addEventListener("change", () => {
         setStatus("Image " + w + " × " + h + " px");
     };
     img.onerror = () => {
-        URL.revokeObjectURL(url);
+        if (revokeUrl) URL.revokeObjectURL(src);
         setStatus("Could not load the image.");
     };
-    img.src = url;
+    img.src = src;
+}
+
+fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    fileInput.value = "";
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    loadImage(url, true);
 }); 
+
+defaultImageButton.addEventListener("click", () => {
+    loadImage(new URL("default.png", document.baseURI).href);
+});
