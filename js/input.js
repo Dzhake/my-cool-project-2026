@@ -12,6 +12,13 @@ let gesture = null;
 // ---------------------------------------------------------------------------
 canvas.addEventListener("contextmenu", e => e.preventDefault());
 
+document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || state.mode !== "distance") return;
+    if (e.target instanceof HTMLElement && e.target.closest("input, select, textarea, button")) return;
+    e.preventDefault();
+    lineButton.click();
+});
+
 canvas.addEventListener("pointerdown", e => {
     if (!state.image) return;
     // Middle and right mouse buttons always pan the view,
