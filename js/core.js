@@ -16,6 +16,7 @@ const measurementButton = document.getElementById("measurementButton");
 const measurementSizeInput = document.getElementById("measurementSize");
 const lineButton = document.getElementById("lineButton");
 const wandButton = document.getElementById("wandButton");
+const lassoButton = document.getElementById("lassoButton");
 const thresholdInput = document.getElementById("threshold");
 const thresholdValue = document.getElementById("thresholdValue");
 const adjacentInput = document.getElementById("adjacent");

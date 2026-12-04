@@ -9,6 +9,7 @@ function hint() {
     if (state.mode === "measurement") return "Pick 2 points on an object of known size.";
     if (state.mode === "distance") return "Pick points along the line, click near the last point to confirm.";
     if (state.mode === "wand") return "Click the image. Modifiers: none replace, Ctrl subtract, Shift add, Ctrl+Shift intersect.";
+    if (state.mode === "lasso") return "Drag around the area. Modifiers: none replace, Ctrl subtract, Shift add, Ctrl+Shift intersect.";
     return "";
 }
 
@@ -96,6 +97,7 @@ function updateButtons() {
     measurementButton.disabled = !has;
     lineButton.disabled = !has;
     wandButton.disabled = !has;
+    lassoButton.disabled = !has || state.calcMode !== "area";
     resetViewButton.disabled = !has;
     if (state.mode === "measurement") {
         measurementButton.textContent = "Cancel selection";
@@ -124,6 +126,13 @@ function updateButtons() {
     } else {
         wandButton.textContent = "Magic wand";
         wandButton.classList.remove("confirm");
+    }
+    if (state.mode === "lasso") {
+        lassoButton.textContent = "End lasso";
+        lassoButton.classList.add("confirm");
+    } else {
+        lassoButton.textContent = "Lasso";
+        lassoButton.classList.remove("confirm");
     }
     canvas.classList.toggle("selecting", !!state.mode);
 } 

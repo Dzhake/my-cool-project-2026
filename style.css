@@ -247,6 +247,10 @@ body.mode-length #toolWand {
     display: none;
 }
 
+body.mode-length #toolLasso {
+    display: none;
+}
+
 body.mode-length #selectionInfo {
     display: none;
 }

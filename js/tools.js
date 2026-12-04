@@ -104,3 +104,16 @@ wandButton.addEventListener("click", () => {
     updateButtons();
     setStatus(hint());
 }); 
+
+lassoButton.addEventListener("click", () => {
+    if (!state.image || state.calcMode !== "area") return;
+    if (state.mode === "lasso") cancelTool();
+    else {
+        state.mode = "lasso";
+        state.pick = [];
+        state.preview = null;
+    }
+    updateButtons();
+    setStatus(hint());
+    requestRender();
+});
